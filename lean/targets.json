@@ -9,5 +9,37 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-201119-D004-BluhmFreeSimplexProductInclusion",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every product $\\mathcal D_A$ as above and every $\\gamma\\in\\mathbb R$, does the inclusion\n$$\n\\mathcal D_A(2^{M-1})\\subseteq\n\\bigl(\\gamma\\mathcal W_{\\mathbb R}^{\\min}(\\mathcal D_A(1))\\bigr)(2^{M-1})\n$$\nimply\n$$\n\\mathcal D_A(n)\\subseteq\n\\bigl(\\gamma\\mathcal W_{\\mathbb R}^{\\min}(\\mathcal D_A(1))\\bigr)(n)\n\\qquad\\text{for every }n\\ge 1\\,?\n$$",
+          "title": "A finite-level inclusion test for products of free simplices",
+          "value": "An affirmative answer would certify inclusion at all matrix sizes by a single test at a size determined by the number of simplex factors."
+        },
+        "zh": {
+          "statement": "对每个上述乘积 $\\mathcal D_A$ 和每个 $\\gamma\\in\\mathbb R$，若\n$$\n\\mathcal D_A(2^{M-1})\\subseteq\n\\bigl(\\gamma\\mathcal W_{\\mathbb R}^{\\min}(\\mathcal D_A(1))\\bigr)(2^{M-1}),\n$$\n是否对所有 $n\\ge 1$ 都有\n$$\n\\mathcal D_A(n)\\subseteq\n\\bigl(\\gamma\\mathcal W_{\\mathbb R}^{\\min}(\\mathcal D_A(1))\\bigr)(n)\\,?\n$$",
+          "title": "自由单纯形笛卡尔积的有限层包含检验",
+          "value": "若答案为肯定，只需在由单纯形因子数决定的一个尺寸上检验包含关系，即可认证所有矩阵尺寸上的包含关系。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Andreas Bluhm",
+          "Eric Evert",
+          "Igor Klep",
+          "Victor Magron",
+          "Ion Nechita"
+        ],
+        "locator": "§3.3.1, pp. 20–21, Question 3.15, second question. The product assumption starts on p. 20 and the level test and conclusion appear on p. 21.",
+        "path": "README.md",
+        "prior_credit": "Bluhm, Evert, Klep, Magron and Nechita posed the product question and reported numerical motivation in §3.3.1. The remark that follows cites Passer, Shalit and Solel, Theorem 6.6, for the matrix-cube case.",
+        "revision": "ee01ec740fbde71a7e856dca1598a14e19662590",
+        "sha256": "6343994eb307a8bdade9a46f5866a0f88e35d9cf01eb6d31f4a7384369024cce"
+      },
+      "state": "preparing",
+      "target_digest": "b628624992e5a9586cf8b52c1f91511ac4e5ecd9ba6cd481ff29c91d5e35d3f1"
+    }
+  }
 }
