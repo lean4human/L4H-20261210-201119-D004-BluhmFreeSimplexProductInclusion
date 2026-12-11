@@ -1,0 +1,115 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $M\\ge 1$ and let $\\mathcal D_A=\\mathcal D_{A_1}\\times\\cdots\\times\\mathcal D_{A_M}$ be a Cartesian product of real free simplices, taken level by level. For each $j$, the factor $\\mathcal D_{A_j}$ is a bounded free polytope in $g_j$ variables defined by a simultaneously diagonalizable pencil of size $g_j+1$. In a real orthonormal basis that diagonalizes the pencil, write $a_{jri}$ for the $r$th diagonal entry of its $i$th coefficient matrix.",
+      "id": "real-product",
+      "lean_fragment": "abbrev FreeSimplexProductMatrix (n : ℕ) := Matrix (Fin n) (Fin n) ℝ\n\n/-- Row `r` records the `r`th diagonal entries of a factor's defining pencil. -/\nabbrev FreeSimplexProductCoefficients {M : ℕ} (g : Fin M → ℕ) :=\n  (j : Fin M) → Fin (g j + 1) → Fin (g j) → ℝ\n\nabbrev FreeSimplexProductPoint {M : ℕ} (g : Fin M → ℕ) (n : ℕ) :=\n  (j : Fin M) → Fin (g j) → FreeSimplexProductMatrix n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the factor $\\mathcal D_{A_j}$ is a bounded free polytope in $g_j$ variables defined by a simultaneously diagonalizable pencil of size $g_j+1$.",
+      "id": "factor-boundedness",
+      "lean_fragment": "def freeSimplexProductFactorsBounded {M : ℕ} {g : Fin M → ℕ}\n    (a : FreeSimplexProductCoefficients g) : Prop :=\n  ∀ j : Fin M, ∃ R : ℝ, 0 ≤ R ∧\n    ∀ x : Fin (g j) → ℝ,\n      (∀ r : Fin (g j + 1), (∑ i, a j r i * x i) ≤ 1) →\n      ∀ i : Fin (g j), |x i| ≤ R",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "At level $n\\ge 1$ the product consists of tuples $X=(X_{ji})$ of real symmetric $n\\times n$ matrices satisfying\n$$\nI_n-\\sum_{i=1}^{g_j} a_{jri} X_{ji}\\succeq 0\n\\qquad (1\\le j\\le M,\\ 1\\le r\\le g_j+1).",
+      "id": "diagonal-level",
+      "lean_fragment": "def freeSimplexProductLevel {M : ℕ} {g : Fin M → ℕ}\n    (a : FreeSimplexProductCoefficients g) (n : ℕ) : Set (FreeSimplexProductPoint g n) :=\n  {X | (∀ (j : Fin M) (i : Fin (g j)), (X j i).IsHermitian) ∧\n    ∀ (j : Fin M) (r : Fin (g j + 1)),\n      ((1 : FreeSimplexProductMatrix n) - ∑ i, a j r i • X j i).PosSemidef}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Put $C=\\mathcal D_A(1)$. Its real minimal matrix convex set $\\mathcal W_{\\mathbb R}^{\\min}(C)$ is the real matrix convex hull of $C$. At level $n$, its elements have the form\n$$\nY_{ji}=\\sum_{k=1}^q x_{ji}^{(k)} P_k,\\qquad\nx^{(k)}\\in C,\\quad P_k\\succeq 0,\\quad \\sum_{k=1}^q P_k=I_n,\n$$\nwhere $q\\ge 1$ is finite and the $P_k$ are real symmetric $n\\times n$ matrices.",
+      "id": "minimal-hull",
+      "lean_fragment": "def freeSimplexProductScaledMin {M : ℕ} {g : Fin M → ℕ}\n    (a : FreeSimplexProductCoefficients g) (γ : ℝ) (n : ℕ) :\n    Set (FreeSimplexProductPoint g n) :=\n  {X | ∃ (q : ℕ) (x : Fin q → (j : Fin M) → Fin (g j) → ℝ)\n      (P : Fin q → FreeSimplexProductMatrix n),\n    0 < q ∧\n    (∀ (k : Fin q) (j : Fin M) (r : Fin (g j + 1)), (∑ i, a j r i * x k j i) ≤ 1) ∧\n    (∀ k : Fin q, (P k).PosSemidef) ∧\n    (∑ k, P k) = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $\\gamma\\in\\mathbb R$, scaling the hull by $\\gamma$ multiplies every coordinate by $\\gamma$.",
+      "id": "common-real-scaling",
+      "lean_fragment": "∀ (j : Fin M) (i : Fin (g j)), X j i = γ • (∑ k, x k j i • P k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every product $\\mathcal D_A$ as above and every $\\gamma\\in\\mathbb R$, does the inclusion\n$$\n\\mathcal D_A(2^{M-1})\\subseteq\n\\bigl(\\gamma\\mathcal W_{\\mathbb R}^{\\min}(\\mathcal D_A(1))\\bigr)(2^{M-1})\n$$",
+      "id": "level-test",
+      "lean_fragment": "∀ (M : ℕ) (g : Fin M → ℕ) (a : FreeSimplexProductCoefficients g) (γ : ℝ),\n    0 < M → freeSimplexProductFactorsBounded a →\n    (freeSimplexProductLevel a (2 ^ (M - 1)) ⊆\n      freeSimplexProductScaledMin a γ (2 ^ (M - 1))) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "imply\n$$\n\\mathcal D_A(n)\\subseteq\n\\bigl(\\gamma\\mathcal W_{\\mathbb R}^{\\min}(\\mathcal D_A(1))\\bigr)(n)\n\\qquad\\text{for every }n\\ge 1\\,?\n$$",
+      "id": "graded-conclusion",
+      "lean_fragment": "∀ n : ℕ, 0 < n → freeSimplexProductLevel a n ⊆ freeSimplexProductScaledMin a γ n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ee01ec740fbde71a7e856dca1598a14e19662590",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the authors’ second question as an implication for real monic diagonal pencils. It identifies the scalar generators and finite matrix convex combinations used by the scaled hull.",
+      "credit": "Andreas Bluhm, Eric Evert, Igor Klep, Victor Magron and Ion Nechita posed the second question in arXiv:2512.17706v1, Section 3.3.1, Question 3.15, pages 20–21. Their following note credits Passer, Shalit and Solel for the matrix-cube case.",
+      "motivation": "A single finite test for a graded inclusion could replace tests at unbounded matrix sizes. The paper reports numerical evidence for a level bound and asks how that bound depends on the simplex factors.",
+      "statement": "For every product $\\mathcal D_A$ as above and every $\\gamma\\in\\mathbb R$, does the inclusion\n$$\n\\mathcal D_A(2^{M-1})\\subseteq\n\\bigl(\\gamma\\mathcal W_{\\mathbb R}^{\\min}(\\mathcal D_A(1))\\bigr)(2^{M-1})\n$$\nimply\n$$\n\\mathcal D_A(n)\\subseteq\n\\bigl(\\gamma\\mathcal W_{\\mathbb R}^{\\min}(\\mathcal D_A(1))\\bigr)(n)\n\\qquad\\text{for every }n\\ge 1\\,?\n$$",
+      "title": "A finite-level inclusion test for products of free simplices"
+    },
+    "zh": {
+      "contribution": "冻结目标按因子展开实对称对角铅笔，并用共享的半正定权重表示乘积标量层的极小矩阵凸包，明确了检验层与结论的蕴含方向。",
+      "credit": "Andreas Bluhm、Eric Evert、Igor Klep、Victor Magron 和 Ion Nechita 在 arXiv:2512.17706v1 第 3.3.1 节第 20–21 页的问题 3.15 提出第二问。紧接问句的注记将矩阵立方体情形归于 Passer、Shalit 和 Solel。",
+      "motivation": "如果单个矩阵尺寸上的包含能推出所有层上的包含，就可在一个由自由单纯形因子数决定的有限尺寸上检查全层结论。作者报告了相关数值观察。",
+      "statement": "对每个上述乘积 $\\mathcal D_A$ 和每个 $\\gamma\\in\\mathbb R$，若\n$$\n\\mathcal D_A(2^{M-1})\\subseteq\n\\bigl(\\gamma\\mathcal W_{\\mathbb R}^{\\min}(\\mathcal D_A(1))\\bigr)(2^{M-1}),\n$$\n是否对所有 $n\\ge 1$ 都有\n$$\n\\mathcal D_A(n)\\subseteq\n\\bigl(\\gamma\\mathcal W_{\\mathbb R}^{\\min}(\\mathcal D_A(1))\\bigr)(n)\\,?\n$$",
+      "title": "自由单纯形笛卡尔积的有限层包含检验"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-201119-D004-BluhmFreeSimplexProductInclusion",
+  "review_scope": {
+    "boundary_cases": "At M equal to one the test is at level one, where matrix positivity reduces to scalar inequalities. A product consisting entirely of zero-coordinate factors is a singleton at every level.",
+    "correspondence": {
+      "conclusion": "For every positive integer n, the product at level n is contained in the nth level of the same scaled real minimal hull generated by its scalar product level.",
+      "correspondence": "The real diagonal pencil yields one PSD constraint per row after orthogonal conjugation, and real normalized PSD weights encode scalar matrix convex combinations. Both inclusions use the original product coordinates.",
+      "definitions": "Definition 2.4 and the paragraphs on page 8 specify the real monic pencil, bounded free simplex and product. Definition 2.1 and Section 2.2.4 specify finite matrix convex combinations and the minimal hull.",
+      "hypotheses": "The factors form a nonempty finite list of real bounded free simplices with separately quantified coordinate counts. For one real scale, the product is contained in the scaled minimal hull at level 2^(M−1).",
+      "reviewer": "site-review-Sah-mSC-cURwO-wNSlZIv2g_6byR0lsVDST8Icr0rDo",
+      "scope": "The second question asks for this product test. The first question quantifies over bounded real free spectrahedra with a test indexed by total variable count. The printed cube remark gives a particular case.",
+      "source_statement": "The second question of Question 3.15 starts with the Cartesian product at the foot of page 20 and states the factor condition, finite-level premise and graded conclusion at the head of page 21."
+    },
+    "dependencies": "The formal statement uses Mathlib matrix, finite-index, PSD and set operations. Paper Definitions 2.1 and 2.4 and Section 2.2.4 fix their interpretation. The fixed Trureturing declarations belong to other propositions.",
+    "domains": "Factor counts and matrix sizes are positive integers. Factor dimensions are finite, and all coefficients, symmetric matrices, matrix convex weights and scaling parameters are real.",
+    "nonvacuity": "The interval pencil with diagonal rows +1 and −1 is a bounded free simplex and at γ equal to one gives a true level-one premise. At arbitrary positive levels zero lies in both sets by monicity and the one-weight hull witness.",
+    "preparer": "site-publication-ee01ec740fbde71a7e856dca1598a14e19662590",
+    "reviewer": "site-review-Sah-mSC-cURwO-wNSlZIv2g_6byR0lsVDST8Icr0rDo",
+    "source_sha256": "6343994eb307a8bdade9a46f5866a0f88e35d9cf01eb6d31f4a7384369024cce",
+    "target_digest": "b628624992e5a9586cf8b52c1f91511ac4e5ecd9ba6cd481ff29c91d5e35d3f1"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Andreas Bluhm",
+      "Eric Evert",
+      "Igor Klep",
+      "Victor Magron",
+      "Ion Nechita"
+    ],
+    "locator": "§3.3.1, pp. 20–21, Question 3.15, second question. The product assumption starts on p. 20 and the level test and conclusion appear on p. 21.",
+    "path": "README.md",
+    "prior_credit": "Bluhm, Evert, Klep, Magron and Nechita posed the product question and reported numerical motivation in §3.3.1. The remark that follows cites Passer, Shalit and Solel, Theorem 6.6, for the matrix-cube case.",
+    "revision": "ee01ec740fbde71a7e856dca1598a14e19662590",
+    "sha256": "6343994eb307a8bdade9a46f5866a0f88e35d9cf01eb6d31f4a7384369024cce"
+  },
+  "source_digest": "6343994eb307a8bdade9a46f5866a0f88e35d9cf01eb6d31f4a7384369024cce",
+  "sources": {
+    "README.md": {
+      "sha256": "6343994eb307a8bdade9a46f5866a0f88e35d9cf01eb6d31f4a7384369024cce"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\nabbrev FreeSimplexProductMatrix (n : ℕ) := Matrix (Fin n) (Fin n) ℝ\n\n/-- Row `r` records the `r`th diagonal entries of a factor's defining pencil. -/\nabbrev FreeSimplexProductCoefficients {M : ℕ} (g : Fin M → ℕ) :=\n  (j : Fin M) → Fin (g j + 1) → Fin (g j) → ℝ\n\nabbrev FreeSimplexProductPoint {M : ℕ} (g : Fin M → ℕ) (n : ℕ) :=\n  (j : Fin M) → Fin (g j) → FreeSimplexProductMatrix n\n\n/-- The scalar levels of the factors are bounded. -/\ndef freeSimplexProductFactorsBounded {M : ℕ} {g : Fin M → ℕ}\n    (a : FreeSimplexProductCoefficients g) : Prop :=\n  ∀ j : Fin M, ∃ R : ℝ, 0 ≤ R ∧\n    ∀ x : Fin (g j) → ℝ,\n      (∀ r : Fin (g j + 1), (∑ i, a j r i * x i) ≤ 1) →\n      ∀ i : Fin (g j), |x i| ≤ R\n\n/-- The diagonal pencil gives one positive semidefinite block per row of each factor. -/\ndef freeSimplexProductLevel {M : ℕ} {g : Fin M → ℕ}\n    (a : FreeSimplexProductCoefficients g) (n : ℕ) : Set (FreeSimplexProductPoint g n) :=\n  {X | (∀ (j : Fin M) (i : Fin (g j)), (X j i).IsHermitian) ∧\n    ∀ (j : Fin M) (r : Fin (g j + 1)),\n      ((1 : FreeSimplexProductMatrix n) - ∑ i, a j r i • X j i).PosSemidef}\n\n/-- The scaled real matrix convex hull of the scalar product level. -/\ndef freeSimplexProductScaledMin {M : ℕ} {g : Fin M → ℕ}\n    (a : FreeSimplexProductCoefficients g) (γ : ℝ) (n : ℕ) :\n    Set (FreeSimplexProductPoint g n) :=\n  {X | ∃ (q : ℕ) (x : Fin q → (j : Fin M) → Fin (g j) → ℝ)\n      (P : Fin q → FreeSimplexProductMatrix n),\n    0 < q ∧\n    (∀ (k : Fin q) (j : Fin M) (r : Fin (g j + 1)), (∑ i, a j r i * x k j i) ≤ 1) ∧\n    (∀ k : Fin q, (P k).PosSemidef) ∧\n    (∑ k, P k) = 1 ∧\n    ∀ (j : Fin M) (i : Fin (g j)), X j i = γ • (∑ k, x k j i • P k)}\n\n/-- Bluhm, Evert, Klep, Magron and Nechita, Question 3.15, second question. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (M : ℕ) (g : Fin M → ℕ) (a : FreeSimplexProductCoefficients g) (γ : ℝ),\n    0 < M → freeSimplexProductFactorsBounded a →\n    (freeSimplexProductLevel a (2 ^ (M - 1)) ⊆\n      freeSimplexProductScaledMin a γ (2 ^ (M - 1))) →\n    ∀ n : ℕ, 0 < n → freeSimplexProductLevel a n ⊆ freeSimplexProductScaledMin a γ n\n",
+    "state": "preparing",
+    "target_digest": "b628624992e5a9586cf8b52c1f91511ac4e5ecd9ba6cd481ff29c91d5e35d3f1"
+  },
+  "target_id": "proposition"
+}

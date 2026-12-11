@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A zero-coordinate factor gives a singleton in every level. Dropping it reduces the factor count and test size. A smaller feasible level embeds into the larger by adjoining a zero block, and compressing the normalized hull weights recovers the smaller comparison.",
+      "clause": "real-product",
+      "conclusion": "The tuple space is arranged by factor and by coordinate. Cartesian products use the same level n for every factor.",
+      "definitions": "Real square matrices and dependent finite index types give each factor its own g j coordinates and g j + 1 diagonal rows.",
+      "dependencies": "Question 3.15 sets the real domain. Definition 2.4 and the following paragraphs give the free-simplex and product definitions.",
+      "hypotheses": "The simultaneous diagonalization and boundedness conditions of a free simplex are encoded by diagonal coefficients and the factor-wise bound.",
+      "nonvacuity": "For M and g equal to one, diagonal entries +1 and −1 give the real free interval as a nontrivial instance.",
+      "quantifiers": "M ranges over all positive natural numbers and each factor has its own coordinate count and row index set.",
+      "scope_and_credit": "Bluhm, Evert, Klep, Magron and Nechita posed the product specialization at the bottom of page 20 and top of page 21.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The factor with zero coordinate slots admits R equal to zero. For a nontrivial bounded factor the scalar case uses the same row inequalities.",
+      "clause": "factor-boundedness",
+      "conclusion": "Taking level one gives the converse. Lemma 4.1 connects boundedness of the finite Cartesian product with boundedness of its factors.",
+      "definitions": "The row inequalities define the scalar monic pencil. A common absolute-coordinate bound expresses ordinary finite-dimensional boundedness.",
+      "dependencies": "The correspondence uses the page 8 monic-pencil definition and the unit-vector quadratic-form characterization of real symmetric operator norms.",
+      "hypotheses": "Compression of each symmetric coordinate along a common unit vector produces a feasible scalar point. The scalar bound therefore bounds the operator norm at all levels.",
+      "nonvacuity": "For the interval rows +1 and −1 the scalar points lie in the closed interval with endpoints −1 and 1, and R equal to one suffices.",
+      "quantifiers": "For every factor one real R bounds every coordinate of every feasible scalar point of that factor.",
+      "scope_and_credit": "The bounded free-simplex condition is part of the definition on page 8 and applies to every factor in the second question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n equal to one the block inequalities reduce to the scalar inequalities. With no coordinates the single block is the identity.",
+      "clause": "diagonal-level",
+      "conclusion": "These row conditions describe product membership at the fixed level, the left-hand set in both inclusion comparisons.",
+      "definitions": "In a real orthonormal basis diagonalizing the pencil, the tensor pencil has one n-by-n diagonal block for each pencil row.",
+      "dependencies": "Definition 2.4 specifies the monic pencil and levelwise product. Lemma 4.1 confirms that the product gives a free spectrahedron.",
+      "hypotheses": "Each block is I_n minus the coefficient sum. The real IsHermitian predicate imposes real symmetry, and orthogonal conjugation preserves the PSD condition.",
+      "nonvacuity": "Every matrix coordinate can be zero, because the blocks at zero are identities and zero matrices are symmetric.",
+      "quantifiers": "At fixed n, symmetry is required for every coordinate and semidefiniteness is required for every factor and row.",
+      "scope_and_credit": "The factor, row and coordinate subscripts spell out the original condition in a diagonal basis without changing the variables shared by the two comparisons.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n equal to one the normalized weights are nonnegative scalars with sum one, giving the ordinary convex hull of the already convex scalar level.",
+      "clause": "minimal-hull",
+      "conclusion": "These witnesses describe membership in the minimal real matrix convex hull of the whole scalar product before multiplication by γ.",
+      "definitions": "A real row V in Definition 2.1 gives PSD weight VᵀV. Each real PSD weight has a finite rank-one decomposition, which gives the converse by repeating its scalar point.",
+      "dependencies": "Definition 2.1 on pages 6–7 gives finite matrix convex combinations. Section 2.2.4 on page 10 identifies the minimal hull.",
+      "hypotheses": "The finite family of real PSD weights sums to I_n and is shared by the sums for every coordinate of the product.",
+      "nonvacuity": "One can take q equal to one, x equal to the zero scalar point, and P equal to the identity at any positive level.",
+      "quantifiers": "A candidate hull tuple has a positive finite number of witnesses. Each scalar point satisfies the row inequalities in all factors.",
+      "scope_and_credit": "The source uses the minimal hull of the whole product’s scalar level. Sharing its weights retains the joint product coordinates.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At γ equal to zero the scaled hull is the singleton zero tuple. A positive-dimensional monic pencil admits small nonzero scalar points, whose identity multiples give nonzero feasible tuples at the test level.",
+      "clause": "common-real-scaling",
+      "conclusion": "The scaled output gives the right-hand member of the containment comparison at the tested size and at every conclusion size.",
+      "definitions": "Scaling is the coordinatewise image of the matrix convex hull. The common real factor multiplies the whole weighted coordinate sum.",
+      "dependencies": "This uses scalar multiplication of real matrices as in the source notation and covers γ equal to zero without division.",
+      "hypotheses": "The original question leaves the sign of γ unstated. Proposition 5.7 explicitly uses real γ with the same scaling notation.",
+      "nonvacuity": "For the interval pencil at γ equal to one, scalar-level containment holds because the scalar interval is convex.",
+      "quantifiers": "One universally quantified real γ is fixed before the implication and used in both inclusions and in every coordinate.",
+      "scope_and_credit": "The real quantifier makes explicit the literal reading of the authors’ second question and the paper’s real scaling notation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Positivity of M makes the natural subtraction exponent equal to M minus one. For a single factor the test has size one.",
+      "clause": "level-test",
+      "conclusion": "This single-level comparison is the premise of the implication to inclusion throughout the graded family.",
+      "definitions": "In the original PDF the M, minus sign and 1 occupy the same superscript baseline, giving the natural power 2^(M−1).",
+      "dependencies": "The memberships in this comparison are the real product level and the scaled minimal hull. The right-hand level implicit in print is explicit in Lean.",
+      "hypotheses": "The left product and the right scaled hull are compared at exactly the same size. The paper uses the subset symbol for ordinary containment.",
+      "nonvacuity": "For a single interval factor at γ equal to one the premise holds at the scalar level, since a scalar point is its own one-weight combination.",
+      "quantifiers": "The factor count, dimensions, pencil and γ are fixed before testing inclusion for all tuples at the specified matrix level.",
+      "scope_and_credit": "Page 21 supplies the second question’s own finite-level premise. Page 20 gives a separate first question with a test based on total variable count.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The universal conclusion includes size one and the tested size, which are both positive in the source conventions.",
+      "clause": "graded-conclusion",
+      "conclusion": "At every positive size, membership in the product level implies membership in the corresponding level of the scaled minimal hull.",
+      "definitions": "Definition 2.4 describes the free set as a graded union, so graded inclusion is exactly containment at each level.",
+      "dependencies": "The correspondence uses product and hull membership directly. The optimization problems and extremal-point assertions of the surrounding section are background.",
+      "hypotheses": "The bounded product and the scale in the finite premise are the same data used at every level of the conclusion.",
+      "nonvacuity": "A bounded interval at γ equal to one satisfies the single-factor level-one premise, so the implication has nontrivial input instances.",
+      "quantifiers": "After fixing the factors and real scalar and assuming the finite test, the conclusion ranges over every strictly positive natural matrix size.",
+      "scope_and_credit": "The conclusion is the second question of the five paper authors. The fixed results for Conjecture 6.10 and Appendix A.1 have separate mathematical scopes.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2f5a4e47594845da7e137e9dbc787e6ba9bc239f1e71b8e0c3f0d6fcfc272a49",
+  "repository": "lean4human/L4H-20261210-201119-D004-BluhmFreeSimplexProductInclusion",
+  "reviewer_operation": "site-review-Sah-mSC-cURwO-wNSlZIv2g_6byR0lsVDST8Icr0rDo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen text covers the premises and conclusion of the second question of Question 3.15. The product on page 20, factor and level conditions on page 21, and the definitions on pages 6–10 give the real domains, bounded simplex pencils, scalar hull and common dilation. Both sides of the premise have level 2 to the exponent M−1 and the conclusion requires the same inclusion at every positive size. The first question has a separate finite premise with an exponent determined by total variable count.",
+  "source_digest": "6343994eb307a8bdade9a46f5866a0f88e35d9cf01eb6d31f4a7384369024cce",
+  "target_id": "proposition"
+}
